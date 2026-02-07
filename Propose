@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Nikita ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at center, #1a1a2e, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+/* Floating particles */
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Main box */
+.box {
+  z-index: 2;
+  animation: fadeIn 3s ease forwards;
+  opacity: 0;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 60px;
+  color: #ff4d6d;
+  text-shadow: 0 0 25px #ff4d6d;
+}
+
+p {
+  font-size: 20px;
+  margin-top: 10px;
+}
+
+button {
+  margin-top: 25px;
+  padding: 12px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(45deg, #ff4d6d, #ff758f);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 20px #ff4d6d;
+  transition: transform 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="box">
+  <h1>Nikita ❤️</h1>
+  <p>Every moment with you feels magical…</p>
+  <button onclick="showProposal()">Tap here</button>
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Floating stars
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let stars = [];
+for(let i=0;i<100;i++){
+  stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2});
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";
+  stars.forEach(s=>{
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fill();
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+
+// Proposal message
+function showProposal(){
+  document.getElementById('music').play();
+  document.querySelector('.box').innerHTML = `
+    <h1>Will You Be Mine Forever? 💍</h1>
+    <p>Happy Propose Day, my love ❤️</p>
+  `;
+}
+</script>
+
+</body>
+</html>
